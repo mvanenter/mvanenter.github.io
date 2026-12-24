@@ -1,540 +1,103 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en-NZ">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Melanie - Portfolio</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-            line-height: 1.6;
-            color: #333;
-            background-color: #f8f9fa;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-
-        /* Header/Navigation */
-        header {
-            background: white;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-            position: fixed;
-            width: 100%;
-            top: 0;
-            z-index: 1000;
-        }
-
-        nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 1rem 0;
-        }
-
-        .logo {
-            font-size: 1.5rem;
-            font-weight: bold;
-            color: #2c3e50;
-        }
-
-        .nav-links {
-            display: flex;
-            list-style: none;
-            gap: 2rem;
-        }
-
-        .nav-links a {
-            text-decoration: none;
-            color: #333;
-            transition: color 0.3s;
-        }
-
-        .nav-links a:hover {
-            color: #3498db;
-        }
-
-        /* Hero Section */
-        .hero {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 120px 0 60px;
-            text-align: center;
-        }
-
-        .profile-photo {
-            width: 150px;
-            height: 150px;
-            border-radius: 50%;
-            margin: 0 auto 2rem;
-            border: 4px solid white;
-            background: #ddd;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.9rem;
-            color: #666;
-        }
-
-        .hero h1 {
-            font-size: 3rem;
-            margin-bottom: 1rem;
-        }
-
-        .hero p {
-            font-size: 1.2rem;
-            max-width: 600px;
-            margin: 0 auto;
-            opacity: 0.9;
-        }
-
-        /* About Section */
-        .about {
-            padding: 80px 0;
-            background: white;
-        }
-
-        .section-title {
-            font-size: 2.5rem;
-            text-align: center;
-            margin-bottom: 3rem;
-            color: #2c3e50;
-        }
-
-        .about-content {
-            max-width: 800px;
-            margin: 0 auto;
-            font-size: 1.1rem;
-            text-align: center;
-            line-height: 1.8;
-        }
-
-        /* Projects Section */
-        .projects {
-            padding: 80px 0;
-            background: #f8f9fa;
-        }
-
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 2rem;
-            margin-top: 3rem;
-        }
-
-        .project-card {
-            background: white;
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-            transition: transform 0.3s, box-shadow 0.3s;
-        }
-
-        .project-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
-        }
-
-        .project-image {
-            width: 100%;
-            height: 200px;
-            background: #e9ecef;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #6c757d;
-            font-size: 0.9rem;
-        }
-
-        .project-content {
-            padding: 1.5rem;
-        }
-
-        .project-title {
-            font-size: 1.3rem;
-            margin-bottom: 0.5rem;
-            color: #2c3e50;
-        }
-
-        .project-description {
-            color: #666;
-            margin-bottom: 1rem;
-            line-height: 1.6;
-        }
-
-        .project-links {
-            display: flex;
-            gap: 1rem;
-        }
-
-        .btn {
-            padding: 0.5rem 1rem;
-            text-decoration: none;
-            border-radius: 5px;
-            font-size: 0.9rem;
-            transition: all 0.3s;
-        }
-
-        .btn-primary {
-            background: #3498db;
-            color: white;
-        }
-
-        .btn-primary:hover {
-            background: #2980b9;
-        }
-
-        .btn-secondary {
-            background: #95a5a6;
-            color: white;
-        }
-
-        .btn-secondary:hover {
-            background: #7f8c8d;
-        }
-
-        /* Skills Section */
-        .skills {
-            padding: 80px 0;
-            background: white;
-        }
-
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-            margin-top: 3rem;
-        }
-
-        .skill-category {
-            text-align: center;
-        }
-
-        .skill-category h3 {
-            font-size: 1.3rem;
-            margin-bottom: 1rem;
-            color: #2c3e50;
-        }
-
-        .skill-list {
-            list-style: none;
-        }
-
-        .skill-list li {
-            padding: 0.3rem 0;
-            color: #666;
-        }
-
-        /* Contact Section */
-        .contact {
-            padding: 80px 0;
-            background: #2c3e50;
-            color: white;
-            text-align: center;
-        }
-
-        .contact-links {
-            display: flex;
-            justify-content: center;
-            gap: 2rem;
-            margin-top: 2rem;
-            flex-wrap: wrap;
-        }
-
-        .contact-links a {
-            color: white;
-            text-decoration: none;
-            padding: 0.5rem 1rem;
-            border: 2px solid white;
-            border-radius: 5px;
-            transition: all 0.3s;
-        }
-
-        .contact-links a:hover {
-            background: white;
-            color: #2c3e50;
-        }
-
-        /* Footer */
-        footer {
-            background: #1a252f;
-            color: white;
-            text-align: center;
-            padding: 2rem 0;
-        }
-
-        /* Responsive Design */
-        @media (max-width: 768px) {
-            .nav-links {
-                display: none;
-            }
-
-            .hero h1 {
-                font-size: 2rem;
-            }
-
-            .projects-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .contact-links {
-                flex-direction: column;
-                align-items: center;
-            }
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Melanie van Enter — geospatial specialist, spatial analysis, GIS systems, automation, web mapping and cartography, based in Canterbury, New Zealand.">
+<meta name="theme-color" content="#173830">
+<title>Melanie van Enter | Geospatial Portfolio</title>
+<link rel="stylesheet" href="assets/styles.css">
 </head>
 <body>
-    <!-- Navigation -->
-    <header>
-        <nav class="container">
-            <div class="logo">Melanie van Enter</div>
-            <ul class="nav-links">
-                <li><a href="#about">About</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </nav>
-    </header>
-
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="container">
-            <div class="profile-photo">Your Photo Here</div>
-            <h1>Melanie</h1>
-            <p>Brief professional description highlighting your expertise and passion. Replace this with your own compelling introduction that tells visitors what you do and what drives you.</p>
-        </div>
-    </section>
-
-    <!-- About Section -->
-    <section class="about" id="about">
-        <div class="container">
-            <h2 class="section-title">About Me</h2>
-            <div class="about-content">
-                <p> Hello! I am Melanie. I am a geospatial analyst, cartographer and drone operator with five years of experience in GIS applications and data management. Expertise in ArcGIS products for high-quality maps and applications. I leverage tools like ArcGIS, Python, and Google Earth Engine to derive insights from geospatial data. I have worked in the consulting industry, liaising with internal, external clients and stakeholders.</p>
-
-                
-                <p>This portfolio seeks to showcase the range of work I have completed over the years, but does not contain all of it. If you would like to see more of the particular type of work, please don't hesitate to contact me</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Projects Section -->
-    <section class="projects" id="projects">
-        <div class="container">
-            <h2 class="section-title">My Projects</h2>
-            <p style="text-align: center; margin-bottom: 2rem; color: #666;">Here are some of my featured projects and work samples that demonstrate my skills and experience.</p>
-            
-            <div class="projects-grid">
-                <!-- Project 1 -->
-                <div class="project-card">
-                    <div class="project-image">Project Image Placeholder</div>
-                    <div class="project-content">
-                        <h3 class="project-title">Project Title 1</h3>
-                        <p class="project-description">
-                            Brief description of this project. Explain what it does, what technologies were used, and what problem it solves. Keep it concise but informative.
-                        </p>
-                        <div class="project-links">
-                            <a href="#" class="btn btn-primary">View Details</a>
-                            <a href="#" class="btn btn-secondary">Live Demo</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Project 2 -->
-                <div class="project-card">
-                    <div class="project-image">Project Image Placeholder</div>
-                    <div class="project-content">
-                        <h3 class="project-title">Project Title 2</h3>
-                        <p class="project-description">
-                            Another project description. Focus on the impact and results of this work. What did you accomplish and what technologies did you use?
-                        </p>
-                        <div class="project-links">
-                            <a href="#" class="btn btn-primary">View Details</a>
-                            <a href="#" class="btn btn-secondary">GitHub</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Project 3 -->
-                <div class="project-card">
-                    <div class="project-image">Project Image Placeholder</div>
-                    <div class="project-content">
-                        <h3 class="project-title">Project Title 3</h3>
-                        <p class="project-description">
-                            Third project description. Highlight unique aspects of this project and any special challenges you overcame or innovations you implemented.
-                        </p>
-                        <div class="project-links">
-                            <a href="#" class="btn btn-primary">View Details</a>
-                            <a href="#" class="btn btn-secondary">Download</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Project 4 -->
-                <div class="project-card">
-                    <div class="project-image">Project Image Placeholder</div>
-                    <div class="project-content">
-                        <h3 class="project-title">Project Title 4</h3>
-                        <p class="project-description">
-                            Fourth project description. You can add as many projects as you want by copying this card structure and updating the content.
-                        </p>
-                        <div class="project-links">
-                            <a href="#" class="btn btn-primary">View Details</a>
-                            <a href="#" class="btn btn-secondary">Source Code</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Skills Section -->
-    <section class="skills" id="skills">
-        <div class="container">
-            <h2 class="section-title">Skills</h2>
-            
-            <div class="skills-grid">
-                <div class="skill-category">
-                    <h3>Technical Skills</h3>
-                    <ul class="skill-list">
-                        <li>Spatial data analysis</li>
-                        <li>Data visualisation</li>
-                        <li>Geostatisical programming</li>
-                        <li>Workflow automation</li>
-                        <li>Database Technology</li>
-                    </ul>
-                </div>
-                
-                <div class="skill-category">
-                    <h3>Tools & Software</h3>
-                    <ul class="skill-list">
-                        <li>ESRI applications (Online, Mobile, Desktop)</li>
-                        <li>Backend Application (Python) </li>
-                        <li>MS Power Platform (Power App, Power Automate)</li>
-                        <li>Frontend Programming (HTML, Javascript, CSS)</li>
-                        <li>Google Earth Engine</li>
-                        <li>Analytics Tool</li>
-                    </ul>
-                </div>
-                
-                <div class="skill-category">
-                    <h3>Professional Skills</h3>
-                    <ul class="skill-list">
-                        <li>Project Management</li>
-                        <li>Data Analysis</li>
-                        <li>Problem Solving</li>
-                        <li>Communication</li>
-                        <li>Team Collaboration</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Resume Section -->
-<section class="resume" style="padding: 80px 0; background: white; text-align: center;">
-    <div class="container">
-        <h2 class="section-title">Resume</h2>
-        <p style="margin-bottom: 2rem; color: #666;">Download my complete resume or view my professional timeline below.</p>
-        
-        <div style="margin-bottom: 3rem;">
-            <a href="cv.pdf" class="btn btn-primary" target="_blank" style="margin-right: 1rem;">📄 Download PDF</a>
-            <a href="#timeline" class="btn btn-secondary">📅 View Timeline</a>
-        </div>
-        
-        <!-- Optional: Brief timeline -->
-        <div style="max-width: 600px; margin: 0 auto; text-align: left;">
-            <h3>Professional Timeline</h3>
-            <ul style="list-style: none; padding: 0;">
-                <li style="margin-bottom: 1rem; padding-left: 1rem; border-left: 3px solid #3498db;">
-                    <strong>May 2025-Present:</strong> GIS Consultant<br>
-                    <em>Aqua Terra Atmos</em>
-                </li>
-                <li style="margin-bottom: 1rem; padding-left: 1rem; border-left: 3px solid #3498db;">
-                    <strong>July 2024 - Dec 2024</strong>GIS Techician<br>
-                    <em>Ergo Consulting</em>
-                </li>
-                 <li style="margin-bottom: 1rem; padding-left: 1rem; border-left: 3px solid #3498db;">
-                    <strong>July 2024 - Dec 2024</strong>GIS Techician<br>
-                    <em>Ergo Consulting</em>
-                </li>
-                 <li style="margin-bottom: 1rem; padding-left: 1rem; border-left: 3px solid #3498db;">
-                    <strong>July 2024 - Dec 2024</strong>GIS Techician<br>
-                    <em>Ergo Consulting</em>
-                </li>
-            </ul>
-        </div>
-    </div>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap navshell">
+<a class="brand" href="#top"><span class="monogram" aria-hidden="true">Mv</span><span><span class="brandname">Melanie van Enter</span><span class="brandsub">Geospatial portfolio</span></span></a>
+<nav aria-label="Main navigation"><a href="#work">Projects</a><a href="#gallery">Cartography</a><a href="#expertise">Expertise</a><a href="#about">About</a><a href="#contact" class="nav-contact">Contact →</a></nav>
+</div></header>
+<main id="main">
+<div id="top" class="wrap">
+<section class="hero" aria-labelledby="hero-title">
+<div class="hero-copy"><p class="eyebrow">Geospatial specialist · Canterbury, Aotearoa New Zealand</p>
+<h1 id="hero-title">Spatial thinking.<br><em>Real-world insight.</em></h1>
+<p>I use geography, data and technology to make complex spatial problems understandable — from environmental modelling and enterprise GIS to interactive maps and expressive cartography.</p>
+<div class="actions"><a class="button primary" href="#work">Explore my work <span aria-hidden="true">↓</span></a><a class="button quiet" href="#contact">Get in touch <span aria-hidden="true">→</span></a></div>
+</div>
+<figure class="hero-art"><button type="button" data-detail="ruamahanga" aria-label="Enlarge Ruamāhanga River relative elevation map"><img data-art="ruamahanga" src="assets/images/ruamahanga.jpg" alt="Relative elevation model of Ruamāhanga River, with winding blue-green floodplain channels and shaded terrain"></button><figcaption><span><strong>Ruamāhanga River</strong> · Relative elevation model</span><span>Python · LINZ LiDAR</span></figcaption></figure>
 </section>
+<div class="skillbar" aria-label="Areas of focus"><div>Enterprise GIS</div><div>Spatial intelligence</div><div>Web mapping</div><div>Cartographic design</div></div>
+</div>
+<section id="work" class="section"><div class="wrap">
+<div class="sectionhead"><div><p class="eyebrow">Projects</p><h2>Selected work</h2></div><p>Independent studies, technical demonstrations and interactive applications, with source material and methods where available.</p></div>
+<div class="filters" role="group" aria-label="Filter projects">
+<button class="filter" aria-pressed="true" data-filter="all">All work</button><button class="filter" aria-pressed="false" data-filter="analysis">Spatial analysis</button><button class="filter" aria-pressed="false" data-filter="web">Web GIS</button><button class="filter" aria-pressed="false" data-filter="enterprise">Enterprise GIS</button><button class="filter" aria-pressed="false" data-filter="cartography">Cartography</button>
+</div><p class="project-status" aria-live="polite" id="project-status">Showing 12 projects</p>
+<div class="projects" id="project-grid">
+<article class="project" data-category="analysis web cartography"><div class="thumb"><img data-art="rivers" src="assets/images/rivers.webp" alt="RiverFreedom poster comparing four major river basins and river-network restoration scenarios" loading="lazy"></div><div class="body"><p class="eyebrow">Environmental analysis · Global</p><h3>Where Rivers Lose Their Freedom</h3><p>Graph-based river connectivity modelling across four basins, with 542 hypothetical restoration scenarios in the Danube.</p><div class="tech"><span>ArcGIS Pro</span><span>ArcPy</span><span>NetworkX</span></div><div class="projlinks"><button class="textbutton" data-detail="rivers">Case study →</button><a href="https://mvanenter.github.io/RiverFreedom/" target="_blank" rel="noopener">Live map →</a></div></div></article>
+<article class="project" data-category="analysis web"><div class="thumb"><img data-art="raindrop" src="assets/images/raindrop.jpg" alt="Interactive surface-flow application showing terrain and a raindrop route on Banks Peninsula" loading="lazy"></div><div class="body"><p class="eyebrow">Hydrological modelling · Canterbury</p><h3>The Hidden Journey of a Raindrop</h3><p>Compare surface-flow paths, elevation profiles and catchments through an interactive terrain explorer.</p><div class="tech"><span>DEM</span><span>JavaScript</span><span>Three.js</span></div><div class="projlinks"><button class="textbutton" data-detail="raindrop">Case study →</button><a href="https://mvanenter.github.io/Raindrop/" target="_blank" rel="noopener">Live map →</a></div></div></article>
+<article class="project" data-category="enterprise"><div class="thumb textual"><strong>Versioned GIS.<br>Better editing.</strong><span>ArcGIS Enterprise workflow</span></div><div class="body"><p class="eyebrow">Enterprise GIS · Technical demonstration</p><h3>Branch Versioning</h3><p>A migration and training example for shared editing, conflict resolution and controlled posting to Default.</p><div class="tech"><span>ArcGIS Pro</span><span>Enterprise</span><span>ArcPy</span></div><div class="projlinks"><button class="textbutton" data-detail="versioning">Case study →</button><a href="https://github.com/mvanenter/arcgis-pro-branch-versioning" target="_blank" rel="noopener">Repository →</a></div></div></article><article class="project" data-category="analysis enterprise"><div class="thumb textual"><strong>Spatial SQL for council work</strong><span>PostGIS · NZTM2000</span></div><div class="body"><p class="eyebrow">Spatial data · Local government</p><h3>Spatial SQL for Councils</h3><p>Documented PostGIS examples for consultation buffers, infrastructure access gaps, hazard overlays and council asset planning.</p><div class="tech"><span>PostgreSQL</span><span>PostGIS</span><span>EPSG:2193</span></div><div class="projlinks"><button class="textbutton" data-detail="sql">Case study →</button><a href="https://github.com/mvanenter/spatial-sql-for-councils" target="_blank" rel="noopener">Repository →</a></div></div></article>
+<article class="project" data-category="analysis cartography"><div class="thumb"><img data-art="ruamahanga" src="assets/images/ruamahanga.jpg" alt="Meandering river terrain visualisation, Ruamāhanga River" loading="lazy"></div><div class="body"><p class="eyebrow">Terrain analysis · New Zealand</p><h3>Ruamāhanga River REM</h3><p>A relative elevation model that highlights low-lying floodplain forms and winding river channels.</p><div class="tech"><span>Python</span><span>LiDAR</span><span>Cartography</span></div><div class="projlinks"><button class="textbutton" data-detail="ruamahanga">View artwork →</button></div></div></article>
+<article class="project" data-category="web cartography"><div class="thumb"><img data-art="nzscale" src="assets/images/nzscale.png" alt="Equal Earth world map comparing the size of New Zealand and Australia" loading="lazy"></div><div class="body"><p class="eyebrow">Interactive cartography · Global</p><h3>NZ to Scale</h3><p>An interactive geography explorer comparing country areas using equal-area projection and draggable outlines.</p><div class="tech"><span>D3 Geo</span><span>TopoJSON</span><span>JavaScript</span></div><div class="projlinks"><button class="textbutton" data-detail="nzscale">Case study →</button><a href="https://github.com/mvanenter/NZ-to-Scale" target="_blank" rel="noopener">Repository →</a></div></div></article>
+<article class="project" data-category="analysis cartography web"><div class="thumb"><img data-art="ghosts" src="assets/images/ghosts.webp" alt="Ghosts of the Danube: rich blue meanders and pale floodplain relief in eastern Austria" loading="lazy"></div><div class="body"><p class="eyebrow">Terrain analysis · Austria</p><h3>Ghosts of the Danube</h3><p>A signed 1 m relative elevation model covering 324 km² of the Austrian Danube floodplain, with terrain validation and an interactive viewer.</p><div class="tech"><span>LiDAR</span><span>Python</span><span>REM</span></div><div class="projlinks"><button class="textbutton" data-detail="ghosts">Case study →</button><a href="https://mvanenter.github.io/Ghosts-of-the-Danube/" target="_blank" rel="noopener">Viewer →</a></div></div></article>
+<article class="project" data-category="analysis web"><div class="thumb textual dark"><strong>Cyber<br>Atlas</strong><span>Spatial intelligence · Interactive atlas</span></div><div class="body"><p class="eyebrow">Cybersecurity · Global</p><h3>Cyber Atlas</h3><p>A defensive geospatial intelligence project for country-level threat trends, incident investigation and NZ/Australia monitoring.</p><div class="tech"><span>Web GIS</span><span>Data visualisation</span></div><div class="projlinks"><button class="textbutton" data-detail="cyber">Case study →</button><a href="https://mvanenter.github.io/Cyber-Atlas/" target="_blank" rel="noopener">Viewer →</a></div></div></article>
+<article class="project" data-category="analysis cartography"><div class="thumb portrait-thumb"><img data-art="square" src="assets/images/square.webp" alt="The Perfect Square cartographic artwork mapping twenty parcels in New Zealand" loading="lazy"></div><div class="body"><p class="eyebrow">Cadastral analysis · New Zealand</p><h3>The Perfect Square</h3><p>Of 2,471,398 primary land parcels, twenty meet a strict square tolerance: 1 mm side-length spread and 0.001° angular deviation.</p><div class="tech"><span>Spatial geometry</span><span>Cartography</span></div><div class="projlinks"><button class="textbutton" data-detail="square">Case study →</button><a href="https://github.com/mvanenter/The-Perfect-Square" target="_blank" rel="noopener">Repository →</a></div></div></article>
+<article class="project" data-category="analysis"><div class="thumb textual dark"><strong>The Invisible<br>Ocean</strong><span>Independent noncommercial research</span></div><div class="body"><p class="eyebrow">Marine spatial analysis · Global</p><h3>The Invisible Ocean</h3><p>Explores the concentration and seasonal variation of recorded apparent fishing activity using AIS-derived fleet data.</p><div class="tech"><span>Python</span><span>DuckDB</span><span>H3</span></div><div class="projlinks"><button class="textbutton" data-detail="ocean">Case study →</button><a href="https://github.com/mvanenter/TheInvisibleOcean" target="_blank" rel="noopener">Research →</a></div></div></article>
+<article class="project" data-category="analysis cartography"><div class="thumb portrait-thumb"><img data-art="phoenix" src="assets/images/phoenix.webp" alt="The Arteries of Phoenix traffic poster with copper and rust roads across the Sonoran Desert" loading="lazy"></div><div class="body"><p class="eyebrow">Transport analysis · Arizona</p><h3>The Arteries of Phoenix</h3><p>A traffic-volume map comparing roads and freeway corridors using 2025 AADT, with source and federal-record cross-checks.</p><div class="tech"><span>Python GIS</span><span>Linear referencing</span><span>AADT</span></div><div class="projlinks"><button class="textbutton" data-detail="phoenix">Case study →</button><a href="https://github.com/mvanenter/The-Arteries-of-Phoenix" target="_blank" rel="noopener">Repository →</a></div></div></article><article class="project" data-category="web cartography"><div class="thumb textual palette-thumb"><div class="palette-swatches" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><strong>Maps for more readers.</strong><span>Colour and accessibility · Aotearoa</span></div><div class="body"><p class="eyebrow">Accessible cartography · New Zealand</p><h3>NZ Map Palette Explorer</h3><p>An interactive territorial-authority choropleth with palette selection, classification and colour-vision simulation.</p><div class="tech"><span>JavaScript</span><span>Choropleths</span><span>Accessibility</span></div><div class="projlinks"><button class="textbutton" data-detail="palette">Case study →</button><a href="https://github.com/mvanenter/nz-map-palettes" target="_blank" rel="noopener">Repository →</a></div></div></article>
+</div>
+</div></section>
+<section id="gallery" class="section gallery-section"><div class="wrap">
+<div class="sectionhead"><div><p class="eyebrow">Cartographic studio</p><h2>Maps as a visual language</h2></div><p>A collection of original data-led artworks, from New Zealand’s braided rivers to Icelandic fault lines and Mediterranean bathymetry.</p></div>
+<div class="gallery">
+<figure class="gallery-card landscape"><button data-detail="kintsugi" aria-label="Enlarge Kintsugi"><img data-art="kintsugi" src="assets/images/kintsugi.webp" alt="Iceland in dark volcanic relief with silver glaciers and fine gold fault traces" loading="lazy"></button><figcaption><div><h3>Kintsugi</h3><p>Iceland · Tectonic fractures</p></div><button class="textbutton" data-detail="kintsugi">View →</button></figcaption><a class="gallery-source" href="https://github.com/mvanenter/Kintsugi" target="_blank" rel="noopener">Project and source credits →</a></figure>
+<figure class="gallery-card portrait"><button data-detail="sashiko" aria-label="Enlarge Sashiko"><img data-art="sashiko" src="assets/images/sashiko.webp" alt="Indigo and ivory stitched braided Rakaia River channels and gravel bars" loading="lazy"></button><figcaption><div><h3>Sashiko</h3><p>Rakaia River · Aotearoa</p></div><button class="textbutton" data-detail="sashiko">View →</button></figcaption><a class="gallery-source" href="https://github.com/mvanenter/Sashiko" target="_blank" rel="noopener">Project and source credits →</a></figure>
+<figure class="gallery-card portrait"><button data-detail="jade" aria-label="Enlarge Jade"><img data-art="jade" src="assets/images/jade.webp" alt="Emerald mountains and champagne-gold cultivated slopes around a winding river" loading="lazy"></button><figcaption><div><h3>Jade</h3><p>Mù Cang Chải · Vietnam</p></div><button class="textbutton" data-detail="jade">View →</button></figcaption><a class="gallery-source" href="https://github.com/mvanenter/Jade" target="_blank" rel="noopener">Project and source credits →</a></figure>
+<figure class="gallery-card portrait"><button data-detail="dune" aria-label="Enlarge Dune"><img data-art="dune" src="assets/images/dune.webp" alt="Copper dune ridges meeting the deep Atlantic coast" loading="lazy"></button><figcaption><div><h3>Dune</h3><p>Namibia · Coastal dunes</p></div><button class="textbutton" data-detail="dune">View →</button></figcaption><a class="gallery-source" href="https://github.com/mvanenter/Dune" target="_blank" rel="noopener">Project and source credits →</a></figure>
+<figure class="gallery-card portrait"><button data-detail="constellation" aria-label="Enlarge Constellation"><img data-art="constellation" src="assets/images/constellation.webp" alt="Copper and champagne lights along the Nile and Delta within a circular night atlas" loading="lazy"></button><figcaption><div><h3>Constellation</h3><p>Nile Valley · Egypt</p></div><button class="textbutton" data-detail="constellation">View →</button></figcaption><a class="gallery-source" href="https://github.com/mvanenter/Constellation" target="_blank" rel="noopener">Project and source credits →</a></figure>
+<figure class="gallery-card landscape"><button data-detail="lace" aria-label="Enlarge Lace"><img data-art="lace" src="assets/images/lace.webp" alt="Amsterdam canals and buildings in ivory and antique gold against midnight indigo" loading="lazy"></button><figcaption><div><h3>Lace</h3><p>Amsterdam · Urban form</p></div><button class="textbutton" data-detail="lace">View →</button></figcaption><a class="gallery-source" href="https://github.com/mvanenter/Lace" target="_blank" rel="noopener">Project and source credits →</a></figure>
+<figure class="gallery-card portrait"><button data-detail="mammamia" aria-label="Enlarge Mamma Mia!"><img data-art="mammamia" src="assets/images/mammamia.webp" alt="White Cycladic islands and deep blue underwater relief" loading="lazy"></button><figcaption><div><h3>Mamma Mia!</h3><p>Cyclades · Greece</p></div><button class="textbutton" data-detail="mammamia">View →</button></figcaption><a class="gallery-source" href="https://github.com/mvanenter/Mamma-Mia" target="_blank" rel="noopener">Project and source credits →</a></figure>
+<figure class="gallery-card landscape"><button data-detail="tetris" aria-label="Enlarge Tetris"><img data-art="tetris" src="assets/images/tetris.webp" alt="Barcelona city blocks in five colours cut across by Avinguda Diagonal" loading="lazy"></button><figcaption><div><h3>Tetris</h3><p>Barcelona · Building coverage</p></div><button class="textbutton" data-detail="tetris">View →</button></figcaption><a class="gallery-source" href="https://github.com/mvanenter/Tetris" target="_blank" rel="noopener">Project and source credits →</a></figure>
+<figure class="gallery-card portrait"><button data-detail="phoenix" aria-label="Enlarge The Arteries of Phoenix"><img data-art="phoenix" src="assets/images/phoenix.webp" alt="A2 traffic map for Phoenix with rust roads, terrain and Sonoran Desert colours" loading="lazy"></button><figcaption><div><h3>The Arteries of Phoenix</h3><p>Arizona · Traffic networks</p></div><button class="textbutton" data-detail="phoenix">View →</button></figcaption><a class="gallery-source" href="https://github.com/mvanenter/The-Arteries-of-Phoenix" target="_blank" rel="noopener">Project and source credits →</a></figure>
+<figure class="gallery-card portrait"><button data-detail="square" aria-label="Enlarge The Perfect Square"><img data-art="square" src="assets/images/square.webp" alt="National cadastral map of the twenty parcels meeting the chosen strict square tolerance" loading="lazy"></button><figcaption><div><h3>The Perfect Square</h3><p>Aotearoa · Parcel geometry</p></div><button class="textbutton" data-detail="square">View →</button></figcaption><a class="gallery-source" href="https://github.com/mvanenter/The-Perfect-Square" target="_blank" rel="noopener">Project and source credits →</a></figure>
+<figure class="gallery-card portrait"><button data-detail="twenty" aria-label="Enlarge The Twenty"><img data-art="twenty" src="assets/images/twenty.webp" alt="Twenty individual parcel outlines at normalised display size, retaining orientation" loading="lazy"></button><figcaption><div><h3>The Twenty</h3><p>Aotearoa · Parcel outlines</p></div><button class="textbutton" data-detail="twenty">View →</button></figcaption><a class="gallery-source" href="https://github.com/mvanenter/The-Perfect-Square" target="_blank" rel="noopener">Project and source credits →</a></figure>
+<figure class="gallery-card portrait"><button data-detail="powerlines" aria-label="Enlarge Power Lines"><img data-art="powerlines" src="assets/images/powerlines.jpg" alt="New Zealand transmission lines in white on black" loading="lazy"></button><figcaption><div><h3>Power Lines</h3><p>Aotearoa · Infrastructure</p></div><button class="textbutton" data-detail="powerlines">View →</button></figcaption><a class="gallery-source" href="https://github.com/mvanenter/mvanenter" target="_blank" rel="noopener">Project and source credits →</a></figure>
+<figure class="gallery-card half"><button data-detail="ghosts" aria-label="Enlarge Ghosts of the Danube"><img data-art="ghosts" src="assets/images/ghosts.webp" alt="Blue floodplain curves and shaded forms along the eastern Danube" loading="lazy"></button><figcaption><div><h3>Ghosts of the Danube</h3><p>Austria · Relative elevation</p></div><button class="textbutton" data-detail="ghosts">View →</button></figcaption><a class="gallery-source" href="https://github.com/mvanenter/Ghosts-of-the-Danube" target="_blank" rel="noopener">Project and source credits →</a></figure>
+<figure class="gallery-card half"><button data-detail="meteorites" aria-label="Enlarge Meteorite Finds"><img data-art="meteorites" src="assets/images/meteorites.png" alt="World map of recovered meteorite finds with warm orange hexagonal marks" loading="lazy"></button><figcaption><div><h3>Meteorite Finds</h3><p>Global · Hexagonal binning</p></div><button class="textbutton" data-detail="meteorites">View →</button></figcaption><a class="gallery-source" href="https://github.com/mvanenter/mvanenter" target="_blank" rel="noopener">Project and source credits →</a></figure>
+</div>
+<p class="gallery-note">Artwork © Melanie van Enter. These are web-ready versions of the original published maps. Project links contain the print editions where available, methods, underlying data licences and attribution. <a href="#data-credits">Data credits and source notices</a>.</p>
+</div></section>
+<section id="expertise" class="section"><div class="wrap">
+<div class="sectionhead"><div><p class="eyebrow">Capabilities</p><h2>From data to decisions</h2></div><p>Technical GIS, thoughtful visualisation and practical workflows grounded in the needs of the people using them.</p></div>
+<div class="expertise">
+<article class="expert"><h3>Enterprise GIS &amp; data</h3><p>Spatial data management, web service publishing, GIS platform configuration, data quality, and shared editing workflows.</p><div class="tech"><span>ArcGIS Pro</span><span>ArcGIS Online</span><span>GeoServer</span><span>PostGIS</span></div></article>
+<article class="expert"><h3>Analysis &amp; automation</h3><p>Repeatable analysis and data processing for environmental, hydrological, asset and infrastructure questions.</p><div class="tech"><span>Python</span><span>ArcPy</span><span>GeoPandas</span><span>FME</span><span>Google Earth Engine</span></div></article>
+<article class="expert"><h3>Web GIS &amp; development</h3><p>Interactive maps, spatial dashboards, frontend applications, and integration with geospatial services.</p><div class="tech"><span>Leaflet</span><span>MapLibre</span><span>HTML &amp; CSS</span><span>JavaScript</span><span>Azure</span></div></article>
+<article class="expert"><h3>Cartography &amp; storytelling</h3><p>Publication-quality maps, terrain visualisation, infographic design, and engaging communication of spatial patterns.</p><div class="tech"><span>ArcGIS Pro</span><span>Remote sensing</span><span>Terrain visualisation</span><span>Blender</span></div></article>
+</div></div></section>
+<section id="about" class="section rule"><div class="wrap about">
+<div><p class="eyebrow">About</p><h2>Kia ora, I’m Melanie.</h2><p>I’m a geospatial specialist based in Canterbury, New Zealand. My background spans environmental and infrastructure consulting, spatial data management, GIS platform configuration, and applied geospatial analysis.</p><p>I combine technical problem-solving with clear visual communication. My consulting experience includes building web GIS applications, configuring GeoServer on Linux and Azure, preparing and managing spatial datasets, and working with internal teams, clients and stakeholders.</p><p>My independent projects explore both the science and the art of geography. I value reproducible workflows, validation and transparent communication of data limitations; I also use AI-assisted development where appropriate and document its role in the project repositories.</p><div class="credentials"><strong>Master of Science (Honours)</strong><p>Auckland University of Technology</p><strong>Professional development</strong><p>FME Accelerator and FME Essentials</p></div></div>
+<div class="timeline"><h3>Professional background</h3><div class="timeline-item"><div class="eyebrow">GIS infrastructure and development</div><strong>Enterprise and web GIS</strong><p>Spatial service configuration, web application development, GIS data publishing and platform support using GeoServer, ArcGIS and Linux/Azure environments.</p></div><div class="timeline-item"><div class="eyebrow">Consulting and analysis</div><strong>Environmental and infrastructure GIS</strong><p>Data preparation, QA, spatial analysis and cartographic delivery, with a practical approach to supporting clients and technical stakeholders.</p></div><div class="timeline-item"><div class="eyebrow">Independent work</div><strong>Open-data portfolio projects</strong><p>Research, modelling, interactive applications and cartographic design. Project repositories include methodology, limitations and AI-assistance disclosures where applicable.</p></div><a class="button quiet" href="https://www.linkedin.com/in/melvanenter/" target="_blank" rel="noopener" style="margin-top:20px">Professional profile on LinkedIn →</a></div>
+</div></section>
+<section class="credits-wrap" id="data-credits"><div class="wrap"><details><summary>Artwork, geographic data and source credits</summary><div class="credits-content">
+<p>Original cartography and artwork © Melanie van Enter. Web images are resized and encoded for display; the geographic content is not changed. Underlying geographic data retain their own licences. See each project's source and rights documents for exact source editions, transformations and full notices. No endorsement is implied.</p>
+<ul>
+<li><strong>Ghosts of the Danube:</strong> Modified terrain © BEV 2025, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. River © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, ODbL; Natural Earth. <a href="https://github.com/mvanenter/Ghosts-of-the-Danube/blob/main/NOTICE.md">Notices and derivative database links</a>.</li>
+<li><strong>Sashiko:</strong> Adapted from Environment Canterbury/LINZ 2024 orthophotography and LINZ Crown copyright primary parcel and address-road geometry, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. <a href="https://github.com/mvanenter/Sashiko/blob/main/docs/rights.md">Rights</a>.</li>
+<li><strong>Kintsugi:</strong> Náttúrufræðistofnun IS 50V and J600V, adapted under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Produced using Copernicus WorldDEM-90 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. <a href="https://github.com/mvanenter/Kintsugi/blob/main/docs/sources.md">Full sources</a>.</li>
+<li><strong>Jade, Dune and Mamma Mia!:</strong> Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30. <a href="https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf">DEM licence</a>. Jade contains modified Copernicus Sentinel data (2024), © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) and © OpenStreetMap contributors; <a href="https://github.com/mvanenter/Jade/blob/main/RIGHTS.md">Jade rights</a>. Dune contains modified Copernicus Sentinel data 2025; <a href="https://github.com/mvanenter/Dune/blob/main/NOTICE.txt">Dune notices</a>. Mamma Mia! uses EMODnet Bathymetry Consortium, DTM 2024 and © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>; <a href="https://github.com/mvanenter/Mamma-Mia/blob/main/NOTICE.txt">Mamma Mia! notices</a>. Bathymetry is not for navigation.</li>
+<li><strong>Lace:</strong> PDOK Kadaster BGT (CC0 1.0) and BAG (Public Domain Mark 1.0), adapted for cartography and spatial analysis. <a href="https://github.com/mvanenter/Lace/blob/main/docs/sources.md">Sources</a>.</li>
+<li><strong>Constellation:</strong> Earth Observation Group, Colorado School of Mines, annual VIIRS VNL V2.2 (2024); Natural Earth and Mapzen terrain tiles. <a href="https://github.com/mvanenter/Constellation/blob/main/docs/rights.md">Rights and credits</a>.</li>
+<li><strong>Tetris:</strong> Ajuntament de Barcelona, Open Data BCN, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; transformed building data from Dirección General del Catastro, Ministerio de Hacienda, Spain. <a href="https://github.com/mvanenter/Tetris/blob/main/RIGHTS.md">Rights</a>.</li>
+<li><strong>The Perfect Square and The Twenty:</strong> Contains data sourced from the LINZ Data Service licensed for reuse under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Regional, territorial and urban/rural geography from Stats NZ – Tatauranga Aotearoa. <a href="https://github.com/mvanenter/The-Perfect-Square/blob/main/licences/DATA.md">Data licence</a>.</li>
+<li><strong>The Arteries of Phoenix:</strong> ADOT 2025 traffic and highway data; USGS 3DEP, NHD and geographic names; U.S. Census boundaries; federal HPMS used for cross-checking. No source traffic database is republished. <a href="https://github.com/mvanenter/The-Arteries-of-Phoenix/blob/main/docs/sources.md">Source and reuse notes</a>.</li>
+<li><strong>RiverFreedom, Raindrop and NZ to Scale:</strong> <a href="https://github.com/mvanenter/RiverFreedom">RiverFreedom data and methods</a> · <a href="https://github.com/mvanenter/Raindrop">Raindrop credits</a> · <a href="https://github.com/mvanenter/NZ-to-Scale">NZ to Scale credits and ODbL</a>.</li>
+</ul></div></details></div></section>
+</main>
+<footer id="contact"><div class="wrap"><div class="contact-wrap"><div><p class="eyebrow">Contact</p><h2>Let's talk geography.</h2><p>Open to geospatial roles, collaborations and interesting spatial challenges in New Zealand and internationally.</p><p class="cv-request">CV available on request.</p></div><div class="contact-links"><a href="mailto:melvanenter@gmail.com">Email <span aria-hidden="true">→</span></a><a href="https://www.linkedin.com/in/melvanenter/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">→</span></a><a href="https://github.com/mvanenter" target="_blank" rel="noopener">GitHub <span aria-hidden="true">→</span></a></div></div><div class="footline"><span>© 2026 Melanie van Enter</span><span>Canterbury · Aotearoa New Zealand</span><a href="#top">Back to top ↑</a></div></div></footer>
+<dialog id="project-dialog" aria-labelledby="dialog-title"><div class="dialog-head"><div><p class="eyebrow" id="dialog-cat">Project</p><h2 id="dialog-title"></h2></div><button class="close" aria-label="Close project details" type="button">×</button></div><div class="dialog-body" id="dialog-body"></div></dialog>
 
-    <!-- Contact Section -->
-<section class="contact" id="contact">
-    <div class="container">
-        <h2 class="section-title" style="color: white;">Get In Touch</h2>
-        <p>I'm always interested in discussing new opportunities and collaborations. Feel free to reach out!</p>
-        
-        <div class="contact-links">
-            <a href="mailto:melvanenter@gmail.com">Email Me</a>
-            <a href="https://www.linkedin.com/in/melvanenter/" target="_blank">LinkedIn</a>
-            <a href="https://github.com/mvanenter" target="_blank">GitHub</a>
-            <a href="cv.pdf" target="_blank">Download CV</a>
-        </div>
-    </div>
-</section>
 
-    <!-- Footer -->
-    <footer>
-        <div class="container">
-            <p>&copy; 2024 Your Name. All rights reserved.</p>
-        </div>
-    </footer>
 
-    <!-- Smooth Scrolling Script -->
-    <script>
-        // Smooth scrolling for navigation links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
-            });
-        });
 
-        // Add active class to navigation links
-        window.addEventListener('scroll', () => {
-            let current = '';
-            const sections = document.querySelectorAll('section');
-            
-            sections.forEach(section => {
-                const sectionTop = section.offsetTop;
-                if (pageYOffset >= sectionTop - 60) {
-                    current = section.getAttribute('id');
-                }
-            });
 
-            document.querySelectorAll('.nav-links a').forEach(link => {
-                link.classList.remove('active');
-                if (link.getAttribute('href') === `#${current}`) {
-                    link.classList.add('active');
-                }
-            });
-        });
-    </script>
-</body>
-</html>
+
+<script src="assets/portfolio.js" defer></script>
+</body></html>
